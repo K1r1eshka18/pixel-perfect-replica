@@ -1,23 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { Package, TriangleAlert, Wallet, Leaf, ArrowUpRight, ArrowRight, Sparkles, TrendingUp } from 'lucide-react';
+import { AppShell, PageTitle, DemoNotice, Panel, PeriodControl, StoreControl, SalesChart, UrgentList, ProductName, RiskBadge } from '@/components/freshmind/shared';
+import { products, money, pageHead } from '@/lib/demo-data';
+export const Route = createFileRoute('/')({head:()=>pageHead('Обзор'),component:Dashboard});
+const metrics=[{label:'Товаров на складе',value:'642',unit:'шт.',icon:Package,tone:'green',note:'8 наименований в каталоге',trend:'Демо-каталог'},{label:'Высокий риск списания',value:'172',unit:'шт.',icon:TriangleAlert,tone:'orange',note:'3 товара требуют внимания',trend:'Нужны действия'},{label:'Потенциальные потери',value:'92 640',unit:'₸',icon:Wallet,tone:'red',note:'Стоимость партий высокого риска',trend:'Пример оценки'},{label:'Предотвращённые списания',value:'128',unit:'шт.',icon:Leaf,tone:'green',note:'В демонстрационном сценарии',trend:'−24,8% за неделю (демо)'}];
+function Dashboard(){return <AppShell><PageTitle title="Обзор магазина" description="Сохраняйте свежесть продуктов. Принимайте решения на основе данных."><StoreControl/><PeriodControl/></PageTitle><DemoNotice/><div className="metric-grid">{metrics.map(m=><section key={m.label} className="metric-card"><div className="metric-top"><span>{m.label}</span><span className={`metric-icon ${m.tone}`}><m.icon size={19}/></span></div><div className="metric-value">{m.value}<span>{m.unit}</span></div><div className={`metric-trend ${m.tone}`}>{m.tone==='green'?<TrendingUp size={13}/>:<span className="tiny-dot"/>}{m.trend}</div><p>{m.note}</p></section>)}</div><div className="dashboard-middle"><Panel title="Продажи и прогноз спроса" subtitle="Динамика продаж и готовый пример прогноза, шт." action={<span className="subtle-tag">За 14 дней</span>}><div className="chart-legend"><span><i className="actual-dot"/>Фактические продажи</span><span><i className="forecast-dot"/>Прогноз спроса</span><span className="chart-demo">Демо-данные</span></div><SalesChart/><div className="chart-foot"><Sparkles size={14}/><span>Пунктирная линия — демонстрационный прогноз, не результат работы ИИ</span></div></Panel><Panel title="Требуют внимания" subtitle="Помогите этим товарам найти покупателя" action={<span className="count-badge">3</span>}><UrgentList/><Link to="/inventory" search={{risk:'high'}} className="all-alerts">Все товары с высоким риском <ArrowRight size={15}/></Link></Panel></div><div className="dashboard-bottom"><Panel title="Товары с риском списания" subtitle="Партии с ближайшим сроком годности" action={<Link to="/inventory" className="text-link">Все товары <ArrowUpRight size={15}/></Link>}><div className="table-scroll"><table className="data-table compact"><thead><tr><th>Товар</th><th>Остаток</th><th>Годен до</th><th>Риск</th></tr></thead><tbody>{products.filter(p=>p.risk==='high').map(p=><tr key={p.id}><td><ProductName product={p}/></td><td>{p.quantity} шт.</td><td>{p.expiry}</td><td><RiskBadge risk={p.risk}/></td></tr>)}</tbody></table></div><div className="table-foot"><span>Показано 3 из 8 товаров</span><span>Демонстрационный каталог</span></div></Panel><section className="insight-card"><span className="insight-label"><Sparkles size={17}/> FRESHMIND INSIGHT</span><h2>Хорошая скидка.<br/>Меньше списаний.</h2><p>Вовремя предложенная скидка помогает сохранить ценность продуктов и освободить место для свежих поставок.</p><div className="insight-stat"><span>до 30%</span><p>пример рекомендованной скидки<br/>для товаров с высоким риском</p></div><Link to="/discounts" className="insight-button">Посмотреть рекомендации <ArrowRight size={16}/></Link><Leaf className="insight-leaf" size={160} strokeWidth={.7}/></section></div><div className="assistant-banner"><span className="assistant-banner-icon"><Sparkles size={21}/></span><div><strong>Есть вопрос о ваших запасах?</strong><p>Демо-помощник подскажет, на какие товары обратить внимание.</p></div><Link to="/assistant">Спросить AI-помощника <ArrowUpRight size={16}/></Link></div></AppShell>;}

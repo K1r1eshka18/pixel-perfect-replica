@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## FreshMind architecture
+- Keep the six product sections as TanStack file routes and reusable UI in `src/components/freshmind`; this keeps navigation shareable and presentation consistent.
+- Keep typed synthetic fixtures and the replaceable demo provider in `src/lib/demo-data.ts`; future backend integration must replace the provider, not introduce browser-side forecasting.
+- Demo assistant uses explicit fixture-backed templates, not model calls; enable real AI only with a server-side integration in a later phase.

@@ -3,7 +3,7 @@ import { products, productForecasts } from './demo-data';
 import { explainInventory } from '../../supabase/functions/_shared/assistant';
 
 export const askFreshMind = createServerFn({ method: 'POST' })
-  .validator((input: { question: string }) => {
+  .inputValidator((input: { question: string }) => {
     if (typeof input?.question !== 'string' || !input.question.trim() || input.question.length > 1000) {
       throw new Error('Введите вопрос длиной до 1000 символов');
     }

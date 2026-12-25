@@ -32,4 +32,5 @@ use the editor.
 ## FreshMind architecture
 - Keep the six product sections as TanStack file routes and reusable UI in `src/components/freshmind`; this keeps navigation shareable and presentation consistent.
 - Keep typed synthetic fixtures and the replaceable demo provider in `src/lib/demo-data.ts`; future backend integration must replace the provider, not introduce browser-side forecasting.
-- Demo assistant uses explicit fixture-backed templates, not model calls; enable real AI only with a server-side integration in a later phase.
+- Real assistant calls Google Gemini with the owner-provided secret only in server execution; keep product and profile writes authenticated and owner-scoped.
+- Keep the demonstration analytics provider separate from saved inventory; synthetic forecasts must never imply analysis of real rows.

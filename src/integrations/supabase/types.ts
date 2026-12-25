@@ -84,6 +84,25 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          avatar_url: string
+          display_name: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string
+          display_name?: string
+          id: string
+        }
+        Update: {
+          avatar_url?: string
+          display_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
       recommendations: {
         Row: {
           batch_id: string | null
@@ -187,7 +206,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      add_inventory_product: {
+        Args: {
+          p_category: string
+          p_cost: number
+          p_expires_on: string
+          p_name: string
+          p_price: number
+          p_quantity: number
+          p_sku: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

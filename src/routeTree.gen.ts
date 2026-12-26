@@ -16,6 +16,7 @@ import { Route as DiscountsRouteImport } from './routes/discounts'
 import { Route as ForecastRouteImport } from './routes/forecast'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
+import { Route as ApiGeminiAnalyzeRouteImport } from './routes/api/gemini-analyze'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const ApiAssistantRoute = ApiAssistantRouteImport.update({
   path: '/api/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGeminiAnalyzeRoute = ApiGeminiAnalyzeRouteImport.update({
+  id: '/api/gemini-analyze',
+  path: '/api/gemini-analyze',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/forecast': typeof ForecastRoute
   '/inventory': typeof InventoryRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/api/gemini-analyze': typeof ApiGeminiAnalyzeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/forecast': typeof ForecastRoute
   '/inventory': typeof InventoryRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/api/gemini-analyze': typeof ApiGeminiAnalyzeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/forecast': typeof ForecastRoute
   '/inventory': typeof InventoryRoute
   '/api/assistant': typeof ApiAssistantRoute
+  '/api/gemini-analyze': typeof ApiGeminiAnalyzeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/forecast'
     | '/inventory'
     | '/api/assistant'
+    | '/api/gemini-analyze'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/forecast'
     | '/inventory'
     | '/api/assistant'
+    | '/api/gemini-analyze'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/forecast'
     | '/inventory'
     | '/api/assistant'
+    | '/api/gemini-analyze'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   ForecastRoute: typeof ForecastRoute
   InventoryRoute: typeof InventoryRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
+  ApiGeminiAnalyzeRoute: typeof ApiGeminiAnalyzeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/gemini-analyze': {
+      id: '/api/gemini-analyze'
+      path: '/api/gemini-analyze'
+      fullPath: '/api/gemini-analyze'
+      preLoaderRoute: typeof ApiGeminiAnalyzeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForecastRoute: ForecastRoute,
   InventoryRoute: InventoryRoute,
   ApiAssistantRoute: ApiAssistantRoute,
+  ApiGeminiAnalyzeRoute: ApiGeminiAnalyzeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

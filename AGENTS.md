@@ -34,4 +34,4 @@ use the editor.
 - Keep typed synthetic fixtures and the replaceable demo provider in `src/lib/demo-data.ts`; future backend integration must replace the provider, not introduce browser-side forecasting.
 - Real assistant calls Google Gemini with the owner-provided secret only in server execution; keep product and profile writes authenticated and owner-scoped.
 - Keep the demonstration analytics provider separate from saved inventory; synthetic forecasts must never imply analysis of real rows.
-- Expose JSON Gemini analysis at `/api/gemini-analyze` as a TanStack server route using `GEMINI_API_KEY` and verified user sessions; this stack does not deploy Edge Functions.
+- Expose public JSON Gemini analysis at `/api/gemini-analyze` as a TanStack server route using `GEMINI_API_KEY`, wildcard CORS and demo-only context, never private catalog/profile data; this stack does not deploy Edge Functions.
